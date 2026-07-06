@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "name": "Flavored — Premium Café UI Design System",
+    "source": "Reverse-engineered from provided screenshots (desktop hero, mid-scroll, full-page)",
+    "brand": "Flavored",
+    "personality": ["warm", "premium", "organic", "editorial", "tactile", "cozy-luxury"],
+    "notes": "Hex values are best-estimate approximations sampled visually from the screenshots. Validate against real assets before production use."
+  },
+
+  "colorPalette": {
+    "background": {
+      "base": "#EDE6DB",
+      "baseAlt": "#E4DACB",
+      "blurredPhotoOverlay": "#C9BBA6",
+      "description": "Soft, warm, low-contrast neutral cream/greige derived from an out-of-focus coffee-bean photograph used as a full-bleed backdrop. Creates depth without competing with foreground cards."
+    },
+    "surface": {
+      "card": "#FBF8F3",
+      "cardAlt": "#F4EEE4",
+      "glass": "rgba(255,255,255,0.55)",
+      "description": "Off-white / cream cards sit slightly lighter than the background, giving gentle elevation without hard contrast."
+    },
+    "text": {
+      "primary": "#2B1B12",
+      "secondary": "#6B5C4E",
+      "muted": "#9C8E7E",
+      "onDark": "#F5EFE5"
+    },
+    "brand": {
+      "espresso": "#3B2314",
+      "coffeeBrown": "#5C3A22",
+      "terracotta": "#8B4A2B",
+      "cta": "#6E2E1E",
+      "ctaHover": "#5A2417",
+      "gold": "#C6923F",
+      "caramel": "#D9A662"
+    },
+    "accent": {
+      "priceChipBg": "#3B2314",
+      "priceChipText": "#F5EFE5",
+      "iconCircleBg": "#F0E7D8",
+      "dividerLine": "#D8CBB6"
+    },
+    "shadow": {
+      "soft": "rgba(59,35,20,0.10)",
+      "medium": "rgba(59,35,20,0.18)",
+      "cardLift": "rgba(59,35,20,0.22)"
+    }
+  },
+
+  "typography": {
+    "fontFamily": {
+      "display": "\"Playfair Display\", \"Fraunces\", serif — elegant high-contrast serif for hero headline",
+      "body": "\"General Sans\", \"Inter\", sans-serif — clean geometric sans for body/UI text",
+      "logo": "Custom serif wordmark (\"Flavored\") with small circular logomark"
+    },
+    "scale": {
+      "heroHeadline": { "size": "56-64px", "weight": 600, "lineHeight": 1.1, "letterSpacing": "-0.02em" },
+      "sectionHeading": { "size": "26-30px", "weight": 600, "lineHeight": 1.25, "letterSpacing": "-0.01em" },
+      "cardTitle": { "size": "18-20px", "weight": 600, "lineHeight": 1.3 },
+      "body": { "size": "14-15px", "weight": 400, "lineHeight": 1.6, "color": "text.secondary" },
+      "label": { "size": "11-12px", "weight": 500, "letterSpacing": "0.06em", "textTransform": "uppercase" },
+      "price": { "size": "14px", "weight": 600 },
+      "button": { "size": "13-14px", "weight": 500, "letterSpacing": "0.03em" }
+    },
+    "principles": [
+      "Serif display type reserved exclusively for the hero headline to signal premium/editorial tone.",
+      "All secondary and body copy uses a neutral sans-serif to keep long paragraphs legible and modern.",
+      "Generous line-height (1.5-1.6) on body copy reinforces the relaxed, café-lifestyle mood.",
+      "Placeholder 'Lorem ipsum' copy blocks are kept short (2-3 lines) to preserve whitespace-driven layout."
+    ]
+  },
+
+  "layout": {
+    "grid": {
+      "type": "12-column responsive grid",
+      "maxWidth": "1280-1440px",
+      "gutter": "24-32px",
+      "sectionPadding": { "desktop": "80-120px vertical, 64-96px horizontal", "mobile": "40-56px vertical, 20-24px horizontal" }
+    },
+    "spacingScale": ["4px", "8px", "12px", "16px", "24px", "32px", "48px", "64px", "96px"],
+    "sectionHierarchy": [
+      "Sticky top navigation (logo + nav links + CTA)",
+      "Hero: split layout — large hero cup image (left) + headline/CTA (right)",
+      "Product highlight row: two small drink cards (Americano, Cappuccino) + supporting text block",
+      "Feature/story block: paragraph copy + floating coffee-bean cluster with price chip",
+      "App promo block: two phone mockups + 'App is Available' copy + store badges",
+      "Reservation CTA banner: dark rounded panel with heading + button",
+      "Footer: logo + 3-4 link columns + address"
+    ],
+    "alignment": "Predominantly left-aligned text blocks paired with right- or center-anchored imagery; consistent asymmetric balance rather than strict centering.",
+    "whiteSpaceUsage": "Large negative space around floating product photography lets each coffee cup/bean cluster read as a hero object rather than a flat image; text blocks are narrow (40-50% column width) to keep line-length readable and preserve breathing room."
+  },
+
+  "components": {
+    "navigation": {
+      "style": "Transparent/blurred sticky bar",
+      "logo": "Circular icon mark + serif wordmark 'Flavored'",
+      "links": "Uppercase or sentence-case small text, evenly spaced",
+      "cta": "Small dark pill button, top-right"
+    },
+    "buttons": {
+      "primary": {
+        "shape": "pill (fully rounded, radius 999px)",
+        "background": "brand.cta",
+        "textColor": "text.onDark",
+        "padding": "10px 20px",
+        "hover": "darken background, slight scale 1.02"
+      },
+      "secondary": {
+        "shape": "pill outline",
+        "background": "transparent",
+        "border": "1px solid brand.coffeeBrown",
+        "textColor": "text.primary"
+      },
+      "iconButton": {
+        "shape": "circle",
+        "size": "40-44px",
+        "background": "accent.iconCircleBg",
+        "usage": "wishlist / add-to-cart icons on product cards"
+      }
+    },
+    "cards": {
+      "productCard": {
+        "background": "surface.card",
+        "cornerRadius": "24-28px",
+        "shadow": "shadow.cardLift",
+        "padding": "16-20px",
+        "structure": ["circular product thumbnail", "title", "meta/description micro-copy", "price + icon button row"]
+      },
+      "priceChip": {
+        "shape": "pill",
+        "background": "accent.priceChipBg",
+        "textColor": "accent.priceChipText",
+        "position": "floating, offset over image edge"
+      },
+      "phoneMockupCard": {
+        "shape": "rounded rectangle simulating device frame",
+        "cornerRadius": "32-40px",
+        "shadow": "shadow.medium",
+        "usage": "App promo section, two overlapping/staggered mockups"
+      }
+    },
+    "imageTreatment": {
+      "productPhotography": "Top-down or 3/4 angle shots of coffee cups on soft shadows, isolated with transparent/cutout background so they float over the page background.",
+      "latteArtDetail": "Close-up heart-shaped latte art used as a recurring focal motif across hero, cards, and price-chip imagery.",
+      "backgroundPhoto": "Full-bleed, heavily blurred (bokeh) photo of scattered coffee beans behind the entire page — creates warmth and depth while staying out of the way of foreground content.",
+      "decorativeBeans": "Small in-focus coffee bean cluster illustrations/photos scattered near section transitions as a repeating visual motif, always paired with a subtle drop shadow to suggest they float above the surface."
+    },
+    "iconography": {
+      "style": "Thin-line, minimal, monochrome (matches text.primary or text.secondary)",
+      "usage": "wishlist heart, cart, small category icons under product titles"
+    }
+  },
+
+  "designPrinciples": [
+    { "principle": "Warm neutral palette", "why": "Cream/brown/terracotta tones evoke coffee, roasted beans, and café warmth, reinforcing brand identity purely through color." },
+    { "principle": "Floating object photography", "why": "Cutout product shots with soft shadows make cups and bean clusters feel tactile and premium, like objects on a table rather than flat images." },
+    { "principle": "Blurred full-bleed background", "why": "Keeps the eye on foreground content/cards while still communicating 'coffee shop' atmosphere; low contrast prevents visual competition." },
+    { "principle": "Asymmetric, generous whitespace", "why": "Narrow text columns next to large open space signal an editorial, high-end feel rather than a dense e-commerce layout." },
+    { "principle": "Repeating latte-art heart & bean motifs", "why": "Creates visual rhythm and brand recall across otherwise varied sections." },
+    { "principle": "Pill-shaped buttons & rounded cards", "why": "Soft geometry mirrors the roundness of cups and beans, keeping the interface visually consistent with its subject matter." }
+  ],
+
+  "motionLanguage": {
+    "guidingIdea": "Motion should feel like steam rising and liquid settling — slow, soft, slightly organic, never mechanical or bouncy-cartoonish. Every animation reinforces warmth and craftsmanship.",
+    "globalTiming": {
+      "easingStandard": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "easingEntrance": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "easingSpring": "spring(mass:1, stiffness:120, damping:18)",
+      "durationShort": "300-450ms",
+      "durationMedium": "600-900ms",
+      "durationLong": "1200-1800ms (ambient/looping motion)"
+    },
+    "elements": {
+      "coffeeCups": {
+        "idle": "Continuous slow float: translateY ±6px, 4-5s loop, ease-in-out, plus 1-2deg gentle rotation.",
+        "onScrollEnter": "Start scale 0.9 / opacity 0 / translateY 40px → scale 1 / opacity 1 / translateY 0. Duration 800ms, easingEntrance, slight overshoot (scale 1.02 → 1).",
+        "onScrollParallax": "Moves at 0.6-0.8x scroll speed relative to text column to create depth separation.",
+        "steam": "2-3 thin translucent paths animate scaleY + opacity fade, looping upward every 3s, only visible near hero cup."
+      },
+      "coffeeBeans": {
+        "float": "Each bean cluster has independent micro-float (translateY ±4px, randomized 3-6s durations) so the group never moves in unison — mimics organic scatter.",
+        "rotation": "Slow continuous rotation 0-8deg over 6-10s per cluster, alternating direction between clusters.",
+        "scrollPath": "Beans drift along a slight curved path (translateX + translateY combined) as user scrolls past their section, layered behind text (z-index below content, above background).",
+        "velocityReaction": "On fast scroll, beans lag slightly (increase parallax offset up to 1.3x) then ease back to base position 400ms after scroll stops — simulates inertia."
+      },
+      "decorativeElements": {
+        "priceChip": "Fades + scales in (0.8→1) 200ms after its parent image finishes entrance; subtle idle float ±3px.",
+        "phoneMockups": "Staggered entrance: first mockup slides up 30px/fades in, second follows 150ms later — implies handheld, tactile stacking."
+      },
+      "text": {
+        "headline": "Line-by-line or word-mask reveal: clip-path/translateY 24px → 0, opacity 0→1, staggered 60-80ms per line, duration 600ms, easingEntrance.",
+        "paragraph": "Simple fade + translateY 16px on scroll enter, 500ms, no stagger (keeps body copy calm).",
+        "sectionTitle": "Fade + translateY 20px, triggered slightly before its section's imagery for a natural reading order."
+      },
+      "images": {
+        "reveal": "Clip-path inset reveal (like a curtain) combined with subtle scale 1.05→1 over 900ms for hero and section imagery.",
+        "hover": "Product card image scale 1→1.04 on hover, 300ms, paired with shadow deepen."
+      },
+      "buttons": {
+        "hover": "Background darken + scale 1.02, 200ms.",
+        "tap": "Scale 0.97, 100ms, spring back."
+      }
+    },
+    "scrollChoreography": [
+      { "stage": "Load", "behavior": "Nav fades in first (200ms). Hero headline reveals line-by-line. Hero cup scales/fades in with slight delay, steam loop starts once cup settles." },
+      { "stage": "Hero → Product row", "behavior": "As product cards enter viewport, they stagger in (150ms apart) with scale+fade; bean decorations begin their idle float once fully visible." },
+      { "stage": "Product row → Story block", "behavior": "Paragraph text fades/translates in; bean cluster + price chip parallax slightly slower than text, creating depth as user scrolls past." },
+      { "stage": "Story block → App promo", "behavior": "Two phone mockups slide/fade in staggered; store badges pop in last with small scale bounce (0.9→1.05→1)." },
+      { "stage": "App promo → Reservation banner", "behavior": "Dark CTA panel rises from translateY 40px + fades in as a full-width block; button gets a subtle pulsing glow to draw the eye." },
+      { "stage": "Reservation → Footer", "behavior": "Footer content fades in column by column (logo, then link groups, then address), 100ms stagger, no translation (keeps footer calm/static-feeling)." },
+      { "stage": "Scroll up (reverse)", "behavior": "All entrance animations reverse using the same eased curves at 80% duration for a slightly snappier retreat; looping ambient motion (float/steam/bean drift) is unaffected by scroll direction and continues independently." }
+    ]
+  },
+
+  "motionSpecTemplate": {
+    "purpose": "string — why this animation exists",
+    "trigger": "onLoad | onScrollEnter | onHover | onTap | ambientLoop",
+    "initialState": { "opacity": 0, "translateY": "24px", "scale": 1, "rotate": "0deg", "blur": "0px" },
+    "finalState": { "opacity": 1, "translateY": "0px", "scale": 1, "rotate": "0deg", "blur": "0px" },
+    "duration": "ms",
+    "delay": "ms",
+    "easing": "cubic-bezier(...)",
+    "zIndex": "layer stacking note",
+    "performanceNotes": "Use transform/opacity only; avoid animating box-shadow/width/height directly; promote with will-change sparingly."
+  },
+
+  "productionRecommendations": {
+    "framework": "React + TypeScript",
+    "scrollEngine": "Lenis for smooth inertial scrolling, paired with GSAP ScrollTrigger for scroll-linked timelines (parallax beans, pinned sections).",
+    "entranceAnimations": "Framer Motion (whileInView) for component-level fade/translate reveals — simpler API for staggered text and card entrances.",
+    "complexTimelines": "GSAP ScrollTrigger for anything scrubbed to scroll position (bean parallax, cup depth movement, curtain image reveals).",
+    "ambientLoops": "CSS keyframes (transform-only) for cheap looping float/rotation on cups and beans — avoids JS overhead for infinite animations.",
+    "accessibility": "Wrap all non-essential motion in @media (prefers-reduced-motion: reduce) fallback that disables parallax/looping motion and reduces entrance animations to simple opacity fades.",
+    "performance": [
+      "Animate only transform and opacity for 60fps GPU-accelerated motion.",
+      "Use will-change: transform sparingly, only on actively animating elements.",
+      "Lazy-load phone mockup and background bokeh imagery below the fold.",
+      "Debounce/throttle scroll-velocity based effects (bean lag) via requestAnimationFrame."
+    ],
+    "maintainability": "Centralize timing/easing tokens (as defined in motionLanguage.globalTiming) into a shared motion-tokens file so all components reference the same duration/easing constants."
+  }
+}
